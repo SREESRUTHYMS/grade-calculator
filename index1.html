@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .hidden { display: none; }
+        .card-glow {
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.15), 0 20px 60px rgba(0,0,0,0.4);
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 24px rgba(99, 102, 241, 0.5);
+        }
+        .grade-pulse {
+            animation: pulse-soft 2s infinite;
+        }
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.75; }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-950 flex items-center justify-center p-4">
+
+    <div class="w-full max-w-md">
+
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-600 mb-4">
+                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60 60 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5" />
+                </svg>
+            </div>
+            <h1 class="text-2xl font-bold text-white tracking-tight">Grade Calculator</h1>
+            <p class="text-gray-400 text-sm mt-1">Enter marks for 5 subjects</p>
+        </div>
+
+        <!-- Main Card -->
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 card-glow">
+
+            <!-- Start section -->
+            <div id="startCal">
+                <div class="space-y-3 mb-6">
+                    <div class="flex items-center gap-3 p-3 bg-gray-800 rounded-xl border border-gray-700">
+                        <div class="w-2 h-2 rounded-full bg-indigo-400"></div>
+                        <span class="text-gray-300 text-sm">Science</span>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 bg-gray-800 rounded-xl border border-gray-700">
+                        <div class="w-2 h-2 rounded-full bg-indigo-400"></div>
+                        <span class="text-gray-300 text-sm">Mathematics</span>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 bg-gray-800 rounded-xl border border-gray-700">
+                        <div class="w-2 h-2 rounded-full bg-indigo-400"></div>
+                        <span class="text-gray-300 text-sm">English</span>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 bg-gray-800 rounded-xl border border-gray-700">
+                        <div class="w-2 h-2 rounded-full bg-indigo-400"></div>
+                        <span class="text-gray-300 text-sm">Hindi</span>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 bg-gray-800 rounded-xl border border-gray-700">
+                        <div class="w-2 h-2 rounded-full bg-indigo-400"></div>
+                        <span class="text-gray-300 text-sm">IT</span>
+                    </div>
+                </div>
+
+                <button
+                    onclick="calculateGrade()"
+                    class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 btn-glow flex items-center justify-center gap-2"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 3l14 9-14 9V3z"/>
+                    </svg>
+                    Start Calculation
+                </button>
+            </div>
+
+            <!-- Results panel -->
+            <div id="analysis" class="hidden">
+
+                <!-- Grade badge -->
+                <div class="text-center mb-6">
+                    <div class="inline-flex flex-col items-center justify-center w-24 h-24 rounded-2xl bg-indigo-600 grade-pulse">
+                        <span class="text-xs text-indigo-200 font-medium uppercase tracking-widest">Grade</span>
+                        <span id="gradeDisplay" class="text-4xl font-bold text-white leading-tight">—</span>
+                    </div>
+                </div>
+
+                <!-- Stats row -->
+                <div class="grid grid-cols-2 gap-3 mb-6">
+                    <div class="bg-gray-800 border border-gray-700 rounded-xl p-4">
+                        <p class="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1">Total</p>
+                        <p id="totalDisplay" class="text-white text-lg font-bold">—</p>
+                    </div>
+                    <div class="bg-gray-800 border border-gray-700 rounded-xl p-4">
+                        <p class="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1">Average</p>
+                        <p id="avgDisplay" class="text-white text-lg font-bold">—</p>
+                    </div>
+                </div>
+
+                <!-- Subject breakdown -->
+                <div class="bg-gray-800 border border-gray-700 rounded-xl overflow-hidden mb-6">
+                    <div class="px-4 py-2 border-b border-gray-700">
+                        <p class="text-gray-400 text-xs font-medium uppercase tracking-wider">Subject Breakdown</p>
+                    </div>
+                    <div id="subjectRows" class="divide-y divide-gray-700"></div>
+                </div>
+
+                <!-- Reset button -->
+                <button
+                    onclick="resetCalculator()"
+                    class="w-full bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-300 hover:text-white font-medium py-3 px-6 rounded-xl transition-all duration-200 flex items-center justify-center gap-2"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                    </svg>
+                    Try Again
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <p class="text-center text-gray-600 text-xs mt-6">Marks are out of 100 per subject</p>
+    </div>
+
+    <script src="index1.js"></script>
+</body>
+</html>
